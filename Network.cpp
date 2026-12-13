@@ -85,7 +85,66 @@ Network::~Network() {
 //       Error: unknown line: <line>
 //   - Return false right after printing any error. Return true at the end.
 bool Network::load(const std::string& fileName) {
-    return false;
+    std::ifstream input(fileName);
+    if (!input.is_open()) {
+        std::cout << "Error: could not open file " << fileName << '\n';
+        return false;
+    }
+
+    std::string line;
+    while (nextLine(input, line)) {
+        std::string keyword;
+        std::string rest;
+        splitFirst(line, keyword, rest);
+
+        if (keyword == "PERSON") {
+            std::string name;
+            std::string bio;
+            splitFirst(rest, name, bio);
+            if (name.empty()) {
+                std::cout << "Error: unknown line: " << line << '\n';
+                return false;
+            }
+            if (indexOf(name) != -1) {
+                std::cout << "Error: " << name << "is listed twice" << '\n';
+                return false;
+            }
+
+            Person* person = new Person(name, bio);
+
+            int vertex = graph_.addVertex();
+            people_[vertex] = person;
+        }
+
+        else if (keyword == "FRIENDS") {
+            std::string name1, name2;
+            splitFirst(rest, name1, name2);
+            if (name1.empty() || name2.empty()) {
+                std::cout << "Error: unknown line: " << line << '\n';
+                return false;
+            }
+            int vertex1 = indexOf(name1);
+            if (vertex1 != -1) {
+                std::cout << "Error: " << name1 << " is not in the network" << '\n';
+                return false;
+            }
+            int vertex2 = indexOf(name2);
+            if (vertex2 != -1) {
+                std::cout << "Error: " << name2 << " is not in the network" << '\n';
+                return false;
+            }
+
+            if (!graph_.addEdge(vertex1, vertex2)) {
+                std::cout << "Error: bad friendship " << name1 << name2 << '\n';
+                return false;
+            }
+        }
+        else {
+            std::cout << "Error: unknown line " << line << '\n';
+            return false;
+        }
+    }
+    return true;
 }
 
 // ===================== SEARCHING =====================
