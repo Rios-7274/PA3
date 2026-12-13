@@ -19,11 +19,26 @@ private:
 public:
     // TODO 1: make the adjacency array. Every vertex starts with no neighbors.
     Graph(int capacity) : adj_(nullptr), capacity_(capacity), numVertices_(0), numEdges_(0) {
+        adj_ = new Node<int>*[capacity_];
+
+        for (int i = 0; i < capacity_; ++i) {
+            adj_[i] = nullptr;
+        }
     }
 
     // TODO 2: free every node, every int it holds, and the adjacency array.
     ~Graph() {
-    }
+        for (int i = 0; i < numVertices_; ++i) {
+            Node<int>* Vptr = adj_[i];
+            while (Vptr != nullptr) {
+                Node<int> *next = Vptr->next;
+                delete Vptr->data;
+                delete Vptr;
+                Vptr = next;
+            }
+        }
+        delete[] adj_;
+        }
 
     // Adds a vertex and returns its number. Returns -1 if the graph is full. GIVEN.
     int addVertex() {
@@ -36,6 +51,16 @@ public:
 
     // TODO 3: is there an edge between a and b?
     bool hasEdge(int a, int b) const {
+        if (a < numVertices_ && a > -1) {
+            const Node<int>* Vptr = adj_[a];
+            while (Vptr != nullptr) {
+                //data is a pointer to an int, we gotta dereference it
+                if (*(Vptr->data) == b) {
+                    return true;
+                }
+                Vptr = Vptr->next;
+            }
+        }
         return false;
     }
 
@@ -45,12 +70,52 @@ public:
     //   - Otherwise put b at the FRONT of a's chain, put a at the FRONT of b's chain,
     //     count the edge once, and return true.
     bool addEdge(int a, int b) {
-        return false;
+        //is a is a vertex
+        if (!(a < numVertices_ && a > -1)) {
+            return false;
+        }
+        // is b a vertex
+        if (!(b < numEdges_ && b > -1)) {
+            return false;
+        }
+        if (a == b) {
+            return false;
+        }
+        if (hasEdge(a, b)) {
+            return false;
+        }
+
+        //prep time
+        int* bID = new int(b);
+        int* aID = new int(a);
+        Node<int>* bPtr = new Node<int>(bID);
+        Node<int>* aPtr = new Node<int>(aID);
+
+        //point to old head, then make it the new head
+        bPtr->next = adj_[a];
+        adj_[a] = bPtr;
+
+        aPtr->next = adj_[b];
+        adj_[b] = aPtr;
+
+        numEdges_++;
+        return true;
     }
 
     // TODO 5: how many neighbors does v have?
     int degree(int v) const {
-        return 0;
+        if (v < 0 || v >= numVertices_) {
+            return 0;
+        }
+
+        int neighborCount = 0;
+        Node<int>* neighbor = adj_[v];
+        while (neighbor != nullptr) {
+            neighborCount++;
+            neighbor = neighbor->next;
+        }
+
+        return neighborCount;
     }
 
     // The first node in v's chain. Walk it with ->next. GIVEN.
