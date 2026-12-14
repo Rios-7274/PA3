@@ -1,1 +1,31 @@
-PERSON Me Replace this file with YOUR network. See Section 10 of the assignment.
+PERSON Shrek He like it better out than in.
+PERSON Fiona A loaded pistol who likes pina coladas and getting caught in the rain.
+PERSON Donkey The talketest damn thing you've ever saw
+PERSON Puss AKA Frisky two times
+PERSON Gingy real sweet, and effectively eternal
+PERSON Farquaad he is compensating for something
+PERSON Pinocchio He is a real boy
+PERSON Fergus offspring of Shrek, 1 of 3
+PERSON Farkle offspring of Shrek, 1 of 3
+PERSON Felicia offspring of Shrek, 1 of 3
+PERSON Humpty Rotten egg
+PERSON Pigs shared account, owned by the brick one
+PERSON Cinderella she likes sushi and hot tubbing anytime.
+PERSON SnowWhite A cape rearing girl from the land of fancy
+PERSON BigBadWolf what?
+
+FRIENDS Shrek Fiona
+FRIENDS Shrek Donkey
+FRIENDS Fiona Puss
+FRIENDS Donkey Puss
+FRIENDS Puss Gingy
+FRIENDS Gingy Farquaad
+FRIENDS Farquaad Pinocchio
+FRIENDS Pinocchio Fergus
+FRIENDS Fergus Farkle
+FRIENDS Farkle Felicia
+FRIENDS Humpty Pigs
+FRIENDS Pigs Cinderella
+FRIENDS Cinderella SnowWhite
+FRIENDS SnowWhite BigBadWolf
+FRIENDS BigBadWolf Humpty
