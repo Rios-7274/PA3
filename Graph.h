@@ -75,7 +75,7 @@ public:
             return false;
         }
         // is b a vertex
-        if (!(b < numEdges_ && b > -1)) {
+        if (!(b < numVertices_ && b > -1)) {
             return false;
         }
         if (a == b) {
@@ -98,7 +98,7 @@ public:
         aPtr->next = adj_[b];
         adj_[b] = aPtr;
 
-        numEdges_++;
+        ++numEdges_;
         return true;
     }
 

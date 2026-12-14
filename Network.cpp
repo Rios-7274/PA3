@@ -112,30 +112,33 @@ bool Network::load(const std::string& fileName) {
 
             Person* person = new Person(name, bio);
 
+            index_[name] = graph_.numVertices();
+
             int vertex = graph_.addVertex();
             people_[vertex] = person;
         }
 
         else if (keyword == "FRIENDS") {
-            std::string name1, name2;
+            std::string name1;
+            std::string name2;
             splitFirst(rest, name1, name2);
             if (name1.empty() || name2.empty()) {
                 std::cout << "Error: unknown line: " << line << '\n';
                 return false;
             }
             int vertex1 = indexOf(name1);
-            if (vertex1 != -1) {
-                std::cout << "Error: " << name1 << " is not in the network" << '\n';
+            if (vertex1 == -1) {
+                std::cout << "Error: " << name1 << " is not in the network." << '\n';
                 return false;
             }
             int vertex2 = indexOf(name2);
-            if (vertex2 != -1) {
-                std::cout << "Error: " << name2 << " is not in the network" << '\n';
+            if (vertex2 == -1) {
+                std::cout << "Error: " << name2 << " is not in the network." << '\n';
                 return false;
             }
 
             if (!graph_.addEdge(vertex1, vertex2)) {
-                std::cout << "Error: bad friendship " << name1 << name2 << '\n';
+                std::cout << "Error: bad friendship " << name1 << ' ' << name2 << '\n';
                 return false;
             }
         }
@@ -202,17 +205,17 @@ void Network::bfs(int start, int* parent, int* dist) const {
 void Network::degreesOfSeparation(const std::string& a, const std::string& b) const {
     int vertexA = indexOf(a);
     if (vertexA == -1) {
-        std::cout << "Error: " << a << " is not in the network" << '\n';
+        std::cout << "Error: " << a << " is not in the network." << '\n';
         return;
     }
     int vertexB = indexOf(b);
     if (vertexB == -1) {
-        std::cout << "Error: " << b << " is not in the network" << '\n';
+        std::cout << "Error: " << b << " is not in the network." << '\n';
         return;
     }
 
     if (vertexA == vertexB) {
-        std::cout << "That is the same person" << '\n';
+        std::cout << "That is the same person." << '\n';
         return;
     }
 
@@ -226,13 +229,13 @@ void Network::degreesOfSeparation(const std::string& a, const std::string& b) co
     int path[MAX_PEOPLE];
     for (int i = distance; i >= 0; i--) {
         path[i] = vertexB;
-        vertexB = parent[i];
+        vertexB = parent[vertexB];
     }
     delete[] parent;
     delete[] dist;
 
     if (distance == -1) {
-        std::cout << a << " and " << b << " are noto connected" << '\n';
+        std::cout << a << " and " << b << " are not connected." << '\n';
         return;
     }
     std::cout << "Degrees of separation: " << distance << '\n';
@@ -332,7 +335,7 @@ void Network::friendGroups() const {
     }
 
     std::cout << "Friend groups: " << groupCount << '\n';
-    for (int groupNumber = 1; groupNumber < groupCount; ++groupNumber) {
+    for (int groupNumber = 1; groupNumber <= groupCount; ++groupNumber) {
         std::cout << "Group " << groupNumber << " (" << groupSize[groupNumber] << "):";
 
         bool first = true;
